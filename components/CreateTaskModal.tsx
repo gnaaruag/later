@@ -20,7 +20,7 @@ interface CreateTaskModalProps {
     criticality: Criticality,
     description?: string,
     customNudge?: CustomNudge
-  ) => Promise<void>;
+  ) => Promise<unknown>;
 }
 
 export default function CreateTaskModal({ isOpen, onClose, onCreate }: CreateTaskModalProps) {

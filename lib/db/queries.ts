@@ -96,23 +96,21 @@ export async function deleteLater(id: string): Promise<void> {
 // Get active Laters (not completed), sorted by deadline
 export async function getActiveLaters(): Promise<Later[]> {
   const db = await getDB();
-  const tx = db.transaction(LATERS_STORE, 'readonly');
-  const index = tx.store.index('isCompleted');
-  const laters = await index.getAll(false);
+  const allLaters = await db.getAll(LATERS_STORE);
+  const activeLaters = allLaters.filter(later => !later.isCompleted);
 
   // Sort by deadline
-  return laters.sort((a, b) => a.deadline - b.deadline);
+  return activeLaters.sort((a, b) => a.deadline - b.deadline);
 }
 
 // Get completed Laters, sorted by completion date
 export async function getCompletedLaters(): Promise<Later[]> {
   const db = await getDB();
-  const tx = db.transaction(LATERS_STORE, 'readonly');
-  const index = tx.store.index('isCompleted');
-  const laters = await index.getAll(true);
+  const allLaters = await db.getAll(LATERS_STORE);
+  const completedLaters = allLaters.filter(later => later.isCompleted);
 
   // Sort by completion date (most recent first)
-  return laters.sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+  return completedLaters.sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
 }
 
 // Update last nudge time

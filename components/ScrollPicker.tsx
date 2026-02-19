@@ -20,7 +20,7 @@ export default function ScrollPicker<T>({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
   const isScrollingRef = useRef(false);
-  const scrollTimeoutRef = useRef<NodeJS.Timeout>();
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   // Calculate the number of padding items needed
   const paddingCount = Math.floor(180 / itemHeight / 2);
@@ -54,7 +54,7 @@ export default function ScrollPicker<T>({
   const handleScroll = () => {
     if (!scrollRef.current) return;
 
-    isScrollingRef.useRef = true;
+    isScrollingRef.current = true;
 
     // Clear existing timeout
     if (scrollTimeoutRef.current) {
